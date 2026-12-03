@@ -58,18 +58,20 @@ body {
   display: flex;
   align-items: center;
   gap: .65rem;
-  padding-bottom: 1.1rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid #a69b88;
+  color: var(--accent);
   font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: -.055em;
 }
 
-.brand-lockup img {
-  display: block;
+.brand-mark {
   width: 3rem;
   height: auto;
 }
+
+.brand-mark feFlood { flood-color: var(--accent); }
 
 .brand h1 {
   margin: clamp(1.75rem, 5svh, 2.35rem) 0 1rem;
@@ -81,7 +83,7 @@ body {
 .brand h1 em { color: var(--accent); }
 
 .brand p {
-  margin: 0 0 clamp(1.5rem, 4svh, 2rem);
+  margin: 0 0 clamp(1.25rem, 3.5svh, 1.75rem);
   color: var(--muted);
 }
 
@@ -94,7 +96,7 @@ body {
   display: flex;
   align-items: center;
   gap: .9rem;
-  min-height: 3.75rem;
+  min-height: 3.5rem;
   padding: .65rem .625rem;
   border-bottom: 1px solid var(--line);
   color: inherit;
@@ -122,15 +124,29 @@ body {
   stroke-linejoin: round;
 }
 
-.contact-button:focus-visible {
+.contact-button:focus-visible,
+.discover-link:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
   position: relative;
   z-index: 1;
 }
 
+.discover-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: .5rem;
+  padding-inline: .625rem;
+  color: var(--accent);
+  font-size: .8125rem;
+  font-weight: 600;
+  text-underline-offset: .2em;
+}
+
 @media (hover: hover) {
   .contact-button:hover { background-color: var(--hover); }
+  .discover-link:hover { color: var(--ink); }
 }
 
 .contact-button:active {

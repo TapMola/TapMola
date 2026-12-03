@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f7f4ed">
-  <meta name="description" content="Creamos tarjetas digitales personalizadas para ti y tu negocio.">
+  <meta name="description" content="Una tarjeta física. Un perfil digital. Todo personalizado para ti.">
   <title>TapMola · Tarjetas digitales</title>
   <link rel="icon" href="assets/tapmola-icon.webp" type="image/webp">
   <link rel="stylesheet" href="tarjeta.css">
@@ -14,11 +14,19 @@
     <article class="business-card" aria-label="Tarjeta de contacto de TapMola">
       <header class="brand">
         <div class="brand-lockup">
-          <img src="assets/tapmola.webp" alt="" width="244" height="180">
+          <svg class="brand-mark" aria-hidden="true" viewBox="0 0 244 180" width="244" height="180">
+            <defs>
+              <filter id="brand-ink">
+                <feFlood />
+                <feComposite in2="SourceAlpha" operator="in" />
+              </filter>
+            </defs>
+            <image href="assets/tapmola.webp" width="244" height="180" filter="url(#brand-ink)" />
+          </svg>
           <span>TapMola</span>
         </div>
         <h1>¿Te gustaría tener una tarjeta <em>como esta?</em></h1>
-        <p>Creamos tarjetas digitales personalizadas para ti y tu negocio.</p>
+        <p>Una tarjeta física. Un perfil digital. Todo personalizado para ti.</p>
       </header>
       <nav class="contact-grid" aria-label="Contacto">
         <a class="contact-button contact-button--primary" href="https://wa.me/34654431185?text=%C2%A1Hola%21%20He%20visto%20una%20tarjeta%20de%20TapMola%20y%20me%20gustar%C3%ADa%20tener%20m%C3%A1s%20informaci%C3%B3n%20para%20crear%20la%20m%C3%ADa.">
@@ -30,6 +38,8 @@
           <span>Email</span>
         </a>
       </nav>
+      <!-- Actualizar este href cuando se publique la nueva web de TapMola. -->
+      <a class="discover-link" href="https://tapmola.github.io/Info/">Descubre TapMola ↗</a>
     </article>
   </main>
 </body>
