@@ -23,8 +23,15 @@
 * { box-sizing: border-box; }
 
 body {
+  --ink: #24231f;
+  --muted: #655e51;
+  --accent: #705742;
+  --focus: #806348;
+  --line: #b1a695;
+  --hover: #eee8dd;
+
   margin: 0;
-  background: var(--surround);
+  background: #f7f4ed;
   color: var(--ink);
   font: 1rem/1.5 Manrope, system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
@@ -44,49 +51,64 @@ body {
 .business-card {
   width: min(100%, 28rem);
   min-width: 0;
+  padding: 1.1rem clamp(.8rem, 5vw, 1.8rem) .8rem;
 }
 
 .brand-lockup {
   display: flex;
   align-items: center;
-  gap: .55rem;
-  font-size: 1.13rem;
+  gap: .65rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid #a69b88;
+  font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: -.055em;
 }
 
-.brand-mark { display: grid; place-items: center; }
-
-.brand-mark img {
+.brand-lockup img {
   display: block;
-  width: 2rem;
+  width: 3rem;
   height: auto;
 }
 
-.brand h1, .actions h2, .signature { margin: 0; }
-
-.actions h2 {
-  margin-block-end: 1rem;
-  font-size: .875rem;
-  font-weight: 800;
+.brand h1 {
+  margin: clamp(1.75rem, 5svh, 2.35rem) 0 1rem;
+  font: 400 clamp(2.6rem, 11vw, 3.65rem)/.97 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
 }
 
-.contact-grid { display: grid; }
+.brand h1 em { color: var(--accent); }
+
+.brand p {
+  margin: 0 0 clamp(1.5rem, 4svh, 2rem);
+  color: var(--muted);
+}
+
+.contact-grid {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
 
 .contact-button {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: .65rem;
-  min-width: 0;
-  min-height: 3.5rem;
-  padding: .65rem .5rem;
+  gap: .9rem;
+  min-height: 3.75rem;
+  padding: .65rem .625rem;
+  border-bottom: 1px solid var(--line);
   color: inherit;
   font-size: .9375rem;
   font-weight: 700;
   line-height: 1.3;
   text-decoration: none;
-  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.contact-button--primary {
+  --hover: #e6ddcc;
+  background-color: #eee8dd;
+  font-weight: 800;
 }
 
 .contact-button svg {
@@ -94,7 +116,7 @@ body {
   width: 1.3rem;
   height: 1.3rem;
   fill: none;
-  stroke: var(--icon, currentColor);
+  stroke: #6b5746;
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -115,188 +137,6 @@ body {
   background-color: var(--hover);
   transform: translateY(1px);
 }
-
-.signature { color: var(--muted); font-size: .8125rem; }
-
-/* Natural Wood */
-
-.natural-wood {
-  --surround: #e9dfd0;
-  --ink: #271f17;
-  --muted: #68513d;
-  --icon: #614833;
-  --focus: #805734;
-  --hover: #eee1cf;
-}
-
-.natural-wood .business-card {
-  background: #d7b993 url("assets/wood.webp") center top / cover;
-  border: 1px solid #c8a980;
-  border-radius: 2rem;
-  box-shadow: 0 14px 36px #603c1c1c;
-}
-
-.natural-wood .brand {
-  padding: 2.65rem .875rem 2.85rem;
-  text-align: center;
-}
-
-.natural-wood .brand-lockup { justify-content: center; }
-
-.natural-wood h1, .minimal-editorial h1 {
-  font: 400 clamp(3.2rem, 15vw, 4.9rem)/.87 "Instrument Serif", Georgia, serif;
-  letter-spacing: -.025em;
-}
-
-.natural-wood h1 { margin-top: 2.05rem; }
-.natural-wood h1 em { font-size: .82em; }
-
-.natural-wood .card-content {
-  margin: .55rem;
-  padding: 1.4rem clamp(1rem, 5vw, 1.65rem) 1.2rem;
-  background: #f9f3e8;
-  border: 1px solid #fff9ee;
-  border-radius: 1.45rem;
-}
-
-.natural-wood .contact-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .55rem;
-}
-
-.natural-wood .contact-button {
-  flex-direction: column;
-  gap: .4rem;
-  min-height: 4.25rem;
-  background-color: #f4eadd;
-  border: 1px solid #d5c0a7;
-  border-radius: .75rem;
-}
-
-.natural-wood .contact-button:last-child {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  min-height: 3.35rem;
-}
-
-.natural-wood .signature { margin-top: 1.2rem; text-align: center; }
-
-/* Minimal Editorial */
-
-.minimal-editorial {
-  --surround: #f7f4ed;
-  --ink: #24231f;
-  --muted: #655e51;
-  --icon: #6b5746;
-  --focus: #806348;
-  --hover: #eee8dd;
-}
-
-.minimal-editorial .business-card {
-  padding: 1.1rem clamp(.8rem, 5vw, 1.8rem) .8rem;
-}
-
-.minimal-editorial .brand-lockup {
-  width: 100%;
-  border-bottom: 1px solid #a69b88;
-  padding-bottom: 1.1rem;
-}
-
-.minimal-editorial h1 {
-  margin: 2.35rem 0 2.55rem;
-  font-size: clamp(3.4rem, 16vw, 5.3rem);
-  line-height: .87;
-}
-
-.minimal-editorial h1 em { color: #705742; font-size: .88em; }
-
-.minimal-editorial .actions h2 {
-  color: var(--muted);
-  font-size: .875rem;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
-
-.minimal-editorial .contact-grid { border-top: 1px solid #b1a695; }
-
-.minimal-editorial .contact-button {
-  justify-content: flex-start;
-  gap: .9rem;
-  border-bottom: 1px solid #b1a695;
-  min-height: 3.75rem;
-}
-
-.minimal-editorial .signature { margin-top: 1.55rem; }
-
-/* Dark Premium */
-
-.dark-premium {
-  color-scheme: dark;
-  --surround: #111212;
-  --ink: #f7f3e9;
-  --muted: #bab7af;
-  --icon: #87cbd2;
-  --focus: #87cbd2;
-  --hover: #2a3435;
-}
-
-.dark-premium .business-card {
-  border: 1px solid #414244;
-  border-radius: 1.65rem;
-  background: #1a1a1a url("assets/carbon.png");
-  box-shadow: 0 16px 36px #0005;
-  padding: 1.85rem clamp(1rem, 6vw, 2rem) 1.55rem;
-}
-
-.dark-premium .brand-lockup { gap: .65rem; }
-
-.dark-premium .brand-mark {
-  width: 2.5rem;
-  aspect-ratio: 1;
-  background: #fbf8f0;
-  border-radius: .6rem;
-}
-
-.dark-premium .brand-mark img { width: 1.62rem; }
-
-.dark-premium h1 {
-  margin: 2.45rem 0 2.1rem;
-  font-size: clamp(2.15rem, 8.7vw, 3.3rem);
-  font-weight: 700;
-  letter-spacing: -.075em;
-  line-height: 1.03;
-}
-
-.dark-premium h1 em { color: #c4d6d6; font-style: normal; }
-
-.dark-premium .card-content {
-  border-top: 1px solid #4f5252;
-  padding-top: 1.4rem;
-}
-
-.dark-premium .contact-grid { gap: .5rem; }
-
-.dark-premium .contact-button {
-  justify-content: flex-start;
-  gap: .9rem;
-  padding-inline: .95rem;
-  background-color: #222727;
-  border: 1px solid #515a5a;
-  border-radius: .65rem;
-}
-
-.dark-premium .signature {
-  margin-top: 1.5rem;
-  text-align: center;
-}
-
-@media (hover: hover) {
-  .natural-wood .contact-button:hover,
-  .dark-premium .contact-button:hover { background-color: var(--hover); }
-}
-
-.natural-wood .contact-button:active,
-.dark-premium .contact-button:active { background-color: var(--hover); }
 
 @media (prefers-reduced-motion: reduce) {
   .contact-button { transition: none; }
