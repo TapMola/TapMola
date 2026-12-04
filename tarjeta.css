@@ -55,23 +55,20 @@ body {
 }
 
 .brand-lockup {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  padding-bottom: 1rem;
+  padding-bottom: .75rem;
   border-bottom: 1px solid #a69b88;
-  color: var(--accent);
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: -.055em;
 }
 
-.brand-mark {
-  width: 3rem;
-  height: auto;
+/* Logotipo tipográfico de TapMola/Web. */
+.wordmark {
+  color: #252421;
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -1.8px;
+  white-space: nowrap;
 }
 
-.brand-mark feFlood { flood-color: var(--accent); }
+.wordmark-dot { color: #967c60; }
 
 .brand h1 {
   margin: clamp(1.75rem, 5svh, 2.35rem) 0 1rem;
@@ -89,28 +86,33 @@ body {
 
 .contact-grid {
   display: grid;
-  border-top: 1px solid var(--line);
 }
 
 .contact-button {
   display: flex;
   align-items: center;
   gap: .9rem;
-  min-height: 3.5rem;
+  min-height: 3rem;
   padding: .65rem .625rem;
   border-bottom: 1px solid var(--line);
-  color: inherit;
-  font-size: .9375rem;
-  font-weight: 700;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 600;
   line-height: 1.3;
   text-decoration: none;
   transition: background-color 140ms ease, transform 140ms ease;
 }
 
 .contact-button--primary {
-  --hover: #e6ddcc;
-  background-color: #eee8dd;
-  font-weight: 800;
+  --hover: #4b4c40;
+  justify-content: space-between;
+  min-height: 3.375rem;
+  margin-bottom: .375rem;
+  padding-inline: 1.125rem;
+  border-bottom: 0;
+  background-color: #2e302a;
+  color: #faf9f6;
+  font-size: .9375rem;
 }
 
 .contact-button svg {
@@ -124,29 +126,22 @@ body {
   stroke-linejoin: round;
 }
 
-.contact-button:focus-visible,
-.discover-link:focus-visible {
+.contact-button--primary svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+.contact-button:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
   position: relative;
   z-index: 1;
 }
 
-.discover-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-top: .5rem;
-  padding-inline: .625rem;
-  color: var(--accent);
-  font-size: .8125rem;
-  font-weight: 600;
-  text-underline-offset: .2em;
-}
-
 @media (hover: hover) {
   .contact-button:hover { background-color: var(--hover); }
-  .discover-link:hover { color: var(--ink); }
 }
 
 .contact-button:active {
